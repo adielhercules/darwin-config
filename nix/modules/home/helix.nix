@@ -9,7 +9,7 @@
         # to stay closer to upstream's fast-moving release cadence.
         package = pkgs.unstable.helix;
         settings = {
-          theme = lib.mkDefault "lcars";
+          theme = lib.mkForce "lcars";
           editor = {
             # Editor appearance
             line-number = "relative";
@@ -107,7 +107,7 @@
         inherits = 'stylix'
 
         "ui.cursor.primary" = { fg = "base04", modifiers = ["reversed"] }
-        "ui.background" = {bg = "bg_transparent"}
+        "ui.background" = { bg = "none" }
       '';
     };
   };
