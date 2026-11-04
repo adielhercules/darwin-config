@@ -101,18 +101,42 @@ let
           stateVersion = 6;
         };
 
-        environment.shellAliases = {
-          klingon = ''say -v Xander "QgaplA"'';
-          listening = "lsof -iTCP -sTCP:LISTEN -n -P";
-          gitskipped = "git ls-files -v|grep '^S'";
-          gitskip = "git update-index --skip-worktree";
-          gitunskip = "git update-index --no-skip-worktree";
-          gst = "git status";
-          gd = "git diff";
-          gl = "git pull";
-          gpsup = "git push --set-upstream";
-          gco = "git checkout";
-          ",," = ", -d ";
+        environment = {
+          shellAliases = {
+            klingon = ''say -v Xander "QgaplA"'';
+            listening = "lsof -iTCP -sTCP:LISTEN -n -P";
+            gitskipped = "git ls-files -v|grep '^S'";
+            gitskip = "git update-index --skip-worktree";
+            gitunskip = "git update-index --no-skip-worktree";
+            gst = "git status";
+            gd = "git diff";
+            gl = "git pull";
+            gpsup = "git push --set-upstream";
+            gco = "git checkout";
+            ",," = ", -d ";
+          };
+
+          # Rex (https://www.superlogical.com/rex/docs/automate/cli#path):
+          # nix-darwin resets PATH to a fixed list on every shell start, which
+          # drops the directory Rex prepends. Restore it at the front for
+          # bash/zsh (fish is handled in nix/modules/home/fish.nix). Guarded
+          # so it's a no-op outside Rex terminals.
+          interactiveShellInit = ''
+            if [ -n "$REX_BIN_DIR" ]; then
+              export PATH="$REX_BIN_DIR:$PATH"
+            fi
+          '';
+
+          # Homebrew's bin dirs on the bash/zsh login PATH. Fish adds
+          # /opt/homebrew/bin itself (nix/modules/home/fish.nix), but zsh
+          # (the account login shell) did not, so tools that capture PATH
+          # via `zsh -l -i` (e.g. Tern's agent/omp detection, launched from
+          # Finder with launchd's minimal PATH) could not find brew-installed
+          # binaries such as omp.
+          systemPath = [
+            "/opt/homebrew/bin"
+            "/opt/homebrew/sbin"
+          ];
         };
 
         security = {

@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  lcars,
   files,
   ...
 }:
@@ -18,14 +19,17 @@
           ''
             set -x SHELL /run/current-system/sw/bin/bash
             fish_add_path /run/current-system/sw/bin
-            # bun's global installs (e.g. opencode2) live in ~/.bun/bin
-            fish_add_path ~/.bun/bin
           ''
           (lib.mkIf pkgs.stdenv.isDarwin "fish_add_path /opt/homebrew/bin/")
         ];
         interactiveShellInit = ''
           set -g fish_greeting
           set -g fish_key_bindings fish_default_key_bindings
+          # Rex: restore its bin dir at the front of PATH (see
+          # nix/darwin/default.nix for the bash/zsh equivalent).
+          if set -q REX_BIN_DIR
+              fish_add_path --path --prepend --move $REX_BIN_DIR
+          end
         '';
         plugins = [
           {
