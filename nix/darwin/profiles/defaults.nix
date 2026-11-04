@@ -43,12 +43,14 @@
       "xcodes"
       "aria2"
       "just"
-      "opencode"
       "yazi"
       "rtk"
       "git-lfs"
       "terminal-notifier" # macOS notifications for OpenCode plugin & fish done
+      "meta/fb/idb-companion" # iOS simulator MCP backend (pkgs/mcp-ios-simulator); fully-qualified to pin the canonical meta/fb tap (formerly facebook/fb)
     ]
+    ++ lib.optional lcars.herdr.enable "herdr" # https://herdr.dev — terminal session/agent-state manager
+    ++ lib.optional lcars.omp.enable "can1357/tap/omp" # https://omp.sh — Oh My Pi coding agent
     # sketchybar is installed via Homebrew rather than nixpkgs
     # (nix/modules/home/sketchybar) — the nixpkgs-built binary (as of
     # sketchybar v2.23.0, ad-hoc/linker-signed with no entitlements, the
@@ -63,7 +65,13 @@
     # nix/modules/home/sketchybar/default.nix for the
     # launchd.agents.sketchybar wiring pointed at this Homebrew-installed
     # binary.
-    ++ lib.optional lcars.bar.sketchybar.enable "sketchybar";
+    ++ lib.optional lcars.bar.sketchybar.enable "sketchybar"
+    # OpenCode v1 ("opencode") and v2 ("anomalyco/tap/opencode-v2") share
+    # the same binary name and the v2 formula `conflicts_with "opencode"`,
+    # so only one may be installed at a time. Gated on
+    # lcars.opencode2.enable; see nix/options/opencode.nix.
+    ++ lib.optional (!lcars.opencode2.enable) "opencode"
+    ++ lib.optional lcars.opencode2.enable "anomalyco/tap/opencode-v2";
     taps = [
       # Homebrew 6.0+ requires third-party taps to be explicitly trusted
       # before their formulae can be loaded (HOMEBREW_REQUIRE_TAP_TRUST=1
@@ -81,7 +89,31 @@
         name = "felixkratz/formulae";
         trusted = true;
       }
-    ];
+      # anomalyco/tap — hosts the "opencode-v2" formula (see brews above,
+      # lcars.opencode2.enable). Same trust rationale as the taps above:
+      # our `brews` entry uses the fully-qualified
+      # anomalyco/tap/opencode-v2 form, but declaring `trusted = true` on
+      # the tap keeps it permanent across `zap` cleanups regardless.
+      {
+        name = "anomalyco/tap";
+        trusted = true;
+      }
+      # meta/fb — hosts "idb-companion" (see brews above), used by the
+      # iOS simulator MCP. Trusted for the same reason as the taps above.
+      # GitHub renamed the facebook org to meta, so the tap is now meta/fb
+      # (facebook/fb redirects to it); keeping the old name leaves two taps
+      # shipping the same formula.
+      {
+        name = "meta/fb";
+        trusted = true;
+      }
+    ]
+    # can1357/tap — hosts "omp" (Oh My Pi, see brews above,
+    # lcars.omp.enable). Trusted for the same reason as the taps above.
+    ++ lib.optional lcars.omp.enable {
+      name = "can1357/tap";
+      trusted = true;
+    };
     casks = [
       "mouseless"
       "ghostty"
@@ -91,7 +123,8 @@
       "zed"
       "copilot-cli"
       "wallspace"
-      "opencode-desktop"
+      "fluidvoice"
+      "vorssaint"
     ];
     masApps = { };
   };

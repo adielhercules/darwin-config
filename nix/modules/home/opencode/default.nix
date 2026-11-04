@@ -1,6 +1,9 @@
 {
   files,
   profile,
+  lcars,
+  lib,
+  pkgs,
   ...
 }:
 
@@ -21,7 +24,7 @@ let
   # Source directory layout:
   #   config/opencode/
   #   ├── plugins/
-  #   │   └── notifications.ts     — macOS system notifications
+  #   │   └── notifications.ts     — macOS system notifications (v1 only)
   #   └── agents/
   #       ├── thinking.md          — deep reasoning subagent
   #       ├── code-reviewer.md     — tech-specific code reviewer
@@ -32,6 +35,16 @@ let
   # ./providers.personal.nix) and is merged in below only when
   # `profile == "personal"`, following this repo's profile-split
   # convention (see nix/modules/home/aerospace/default.nix).
+
+  # Built by nix (see pkgs/mcp-ios-simulator); the wrapper puts node + idb
+  # (and Homebrew's idb_companion) on PATH. The work network blocks
+  # registry.npmjs.org, so tarballs come via the corporate Artifactory mirror
+  # there — the pinned hash is identical either way.
+  iosSimulatorMcp = pkgs.callPackage ../../../pkgs/mcp-ios-simulator {
+    npmRegistryOverrides = lib.optionalAttrs (profile == "work") {
+      "registry.npmjs.org" = "https://artifactory.insim.biz/artifactory/api/npm/nn-npm";
+    };
+  };
 
   opencodeSource = "${files}/opencode";
 
@@ -92,6 +105,12 @@ let
     # providers are merged in below.
     providers = if profile == "personal" then personalProviders else { };
 
+    mcp.ios-simulator = {
+      type = "local";
+      command = [ (lib.getExe iosSimulatorMcp) ];
+      enabled = true;
+    };
+
     agent = {
       build = {
         # Primary orchestrator agent. Delegates ALL non-trivial work to
@@ -151,18 +170,27 @@ let
   };
 in
 {
-  xdg.configFile = {
-    # Agent config (JSONC) — generated from the Nix attrset above.
-    "opencode/opencode.jsonc".text = builtins.toJSON opencodeConfig;
+  xdg.configFile = lib.mkMerge [
+    {
+      # Agent config (JSONC) — generated from the Nix attrset above.
+      "opencode/opencode.jsonc".text = builtins.toJSON opencodeConfig;
 
+      # Agent prompt files — deployed from source .md files. These define
+      # the system prompt and frontmatter for custom subagents.
+      "opencode/agents/thinking.md".source = "${opencodeSource}/agents/thinking.md";
+      "opencode/agents/code-reviewer.md".source = "${opencodeSource}/agents/code-reviewer.md";
+      "opencode/agents/research-summarizer.md".source = "${opencodeSource}/agents/research-summarizer.md";
+
+    }
     # Plugins — deployed from source files. Edit the .ts files in
     # config/opencode/plugins/ directly; Nix copies them on build.
-    "opencode/plugins/notifications.ts".source = "${opencodeSource}/plugins/notifications.ts";
-
-    # Agent prompt files — deployed from source .md files. These define
-    # the system prompt and frontmatter for custom subagents.
-    "opencode/agents/thinking.md".source = "${opencodeSource}/agents/thinking.md";
-    "opencode/agents/code-reviewer.md".source = "${opencodeSource}/agents/code-reviewer.md";
-    "opencode/agents/research-summarizer.md".source = "${opencodeSource}/agents/research-summarizer.md";
-  };
+    #
+    # notifications.ts uses the v1 plugin API shape and is incompatible
+    # with opencode2's plugin loader, so only deploy it when opencode v1
+    # is the active target (see nix/options/opencode.nix,
+    # lcars.opencode2.enable).
+    (lib.mkIf (!lcars.opencode2.enable) {
+      "opencode/plugins/notifications.ts".source = "${opencodeSource}/plugins/notifications.ts";
+    })
+  ];
 }

@@ -15,5 +15,15 @@
       sketchybar.enable = false; # false restores the native macOS menu bar
       height = 28;
     };
+    # OpenCode v2, installed via the Homebrew tap anomalyco/tap/opencode-v2
+    # instead of v1's `opencode` formula (the two share a binary name and
+    # are mutually exclusive). See nix/options/opencode.nix.
+    opencode2.enable = true;
+    # herdr terminal session/agent-state manager + Copilot/OpenCode
+    # integrations. See nix/options/herdr.nix and nix/modules/home/herdr.nix.
+    herdr.enable = true;
+    # omp (Oh My Pi) coding agent via Homebrew. See nix/options/omp.nix and
+    # nix/modules/home/omp.nix.
+    omp.enable = true;
   };
 }

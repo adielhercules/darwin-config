@@ -56,7 +56,8 @@ in
     aerospaceModule
     ../modules/home/rtk.nix
     ../modules/home/opencode
-    ../modules/home/opencode2.nix
+    ../modules/home/herdr.nix
+    ../modules/home/omp.nix
     ../modules/home/headroom.nix
     gitProfileModule
   ]
