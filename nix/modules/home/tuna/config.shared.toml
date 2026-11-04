@@ -5,6 +5,12 @@ searchPriorities = []
 sortOrders = []
 
     [[catalogs.globalScopes]]
+    catalogIdentifier = 'camera-preview.commands'
+
+        [catalogs.globalScopes.scope]
+        kind = 'none'
+
+    [[catalogs.globalScopes]]
     catalogIdentifier = 'tuna.emoji'
 
         [catalogs.globalScopes.scope]
@@ -30,7 +36,7 @@ label = 'Commands'
             actionIdentifier = 'tuna.common-actions/run'
             behavior = 'run'
             presentation = 'automatic'
-            subjectIdentifiers = [ 'tuna.system-tasks/Lock Screen' ]
+            subjectIdentifiers = [ 'tuna.system-tasks/lock-screen' ]
             type = 'savedCommand'
 
     [[comboMode.bindings.destination.bindings]]
@@ -2202,7 +2208,7 @@ label = 'Yabai'
             [comboMode.bindings.destination.bindings.destination.command]
             actionIdentifier = 'tuna.common-actions/run'
             behavior = 'run'
-            presentation = 'show'
+            presentation = 'automatic'
             subjectIdentifiers = [ 'tuna.window-management/center' ]
             type = 'savedCommand'
 
@@ -2667,7 +2673,7 @@ label = 'Center Window'
         [comboMode.bindings.destination.command]
         actionIdentifier = 'tuna.common-actions/run'
         behavior = 'run'
-        presentation = 'show'
+        presentation = 'automatic'
         subjectIdentifiers = [ 'tuna.window-management/center' ]
         type = 'savedCommand'
 
@@ -2689,7 +2695,7 @@ label = 'Window'
             [comboMode.bindings.destination.bindings.destination.command]
             actionIdentifier = 'tuna.common-actions/run'
             behavior = 'run'
-            presentation = 'show'
+            presentation = 'automatic'
             subjectIdentifiers = [ 'tuna.window-management/almost-maximize' ]
             type = 'savedCommand'
 
@@ -2787,7 +2793,7 @@ label = 'Window'
             [comboMode.bindings.destination.bindings.destination.command]
             actionIdentifier = 'tuna.common-actions/run'
             behavior = 'run'
-            presentation = 'show'
+            presentation = 'automatic'
             subjectIdentifiers = [ 'tuna.window-management/center' ]
             type = 'savedCommand'
 
@@ -2801,7 +2807,7 @@ label = 'Window'
             [comboMode.bindings.destination.bindings.destination.command]
             actionIdentifier = 'tuna.common-actions/run'
             behavior = 'run'
-            presentation = 'show'
+            presentation = 'automatic'
             subjectIdentifiers = [ 'tuna.window-management/maximize' ]
             type = 'savedCommand'
 
@@ -2815,7 +2821,7 @@ label = 'Window'
             [comboMode.bindings.destination.bindings.destination.command]
             actionIdentifier = 'tuna.common-actions/run'
             behavior = 'run'
-            presentation = 'show'
+            presentation = 'automatic'
             subjectIdentifiers = [ 'tuna.window-management/left-half' ]
             type = 'savedCommand'
 
@@ -2829,7 +2835,7 @@ label = 'Window'
             [comboMode.bindings.destination.bindings.destination.command]
             actionIdentifier = 'tuna.common-actions/run'
             behavior = 'run'
-            presentation = 'show'
+            presentation = 'automatic'
             subjectIdentifiers = [ 'tuna.window-management/maximize-height' ]
             type = 'savedCommand'
 
@@ -2843,7 +2849,7 @@ label = 'Window'
             [comboMode.bindings.destination.bindings.destination.command]
             actionIdentifier = 'tuna.common-actions/run'
             behavior = 'run'
-            presentation = 'show'
+            presentation = 'automatic'
             subjectIdentifiers = [ 'tuna.window-management/right-half' ]
             type = 'savedCommand'
 
@@ -2857,7 +2863,7 @@ label = 'Window'
             [comboMode.bindings.destination.bindings.destination.command]
             actionIdentifier = 'tuna.common-actions/run'
             behavior = 'run'
-            presentation = 'show'
+            presentation = 'automatic'
             subjectIdentifiers = [ 'tuna.window-management/first-third' ]
             type = 'savedCommand'
 
@@ -2871,7 +2877,7 @@ label = 'Window'
             [comboMode.bindings.destination.bindings.destination.command]
             actionIdentifier = 'tuna.common-actions/run'
             behavior = 'run'
-            presentation = 'show'
+            presentation = 'automatic'
             subjectIdentifiers = [ 'tuna.window-management/last-two-thirds' ]
             type = 'savedCommand'
 
@@ -2885,7 +2891,7 @@ label = 'Window'
             [comboMode.bindings.destination.bindings.destination.command]
             actionIdentifier = 'tuna.common-actions/run'
             behavior = 'run'
-            presentation = 'show'
+            presentation = 'automatic'
             subjectIdentifiers = [ 'tuna.window-management/move-right' ]
             type = 'savedCommand'
 
@@ -2903,7 +2909,9 @@ key = 'n'
         type = 'savedCommand'
 
 [[comboMode.bindings]]
+iconPath = '/Applications/Tern.app'
 key = 'enter'
+label = 'Tern'
 
     [comboMode.bindings.destination]
     type = 'command'
@@ -2912,7 +2920,7 @@ key = 'enter'
         actionIdentifier = 'tuna.common-actions/open'
         behavior = 'run'
         presentation = 'automatic'
-        subjectIdentifiers = [ 'path:/Applications/Ghostty.app' ]
+        subjectIdentifiers = [ 'tuna.applications//Applications/Tern.app' ]
         type = 'savedCommand'
 
 [[comboMode.bindings]]
@@ -2949,6 +2957,21 @@ label = 'Spaces'
             subjectIdentifiers = [ 'tuna.window-management/previous-space' ]
             type = 'savedCommand'
 
+[[comboMode.bindings]]
+iconPath = '/Applications/Rex Beta.app'
+key = 'r'
+label = 'Rex'
+
+    [comboMode.bindings.destination]
+    type = 'command'
+
+        [comboMode.bindings.destination.command]
+        actionIdentifier = 'tuna.common-actions/open'
+        behavior = 'run'
+        presentation = 'automatic'
+        subjectIdentifiers = [ 'tuna.applications//Applications/Rex Beta.app' ]
+        type = 'savedCommand'
+
 [hotkeys]
 custom = []
 
@@ -2959,10 +2982,6 @@ custom = []
     [hotkeys.app.comboMode]
     carbonKeyCode = 15
     carbonModifiers = 2048
-
-    [hotkeys.app.dictation]
-    carbonKeyCode = 5
-    carbonModifiers = 6912
 
     [hotkeys.app.textMode]
     carbonKeyCode = 9
