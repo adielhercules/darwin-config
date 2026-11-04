@@ -35,6 +35,8 @@ let
       )
     else
       [ ];
+
+  caBundle = "/etc/ssl/certs/ca-certificates.crt";
 in
 {
   homebrew.casks = [
@@ -45,6 +47,22 @@ in
   imports = lib.optional hasSecrets secretsFile;
 
   security.pki.certificateFiles = certFiles;
+
+  # Point CA-bundle-aware tools at the system bundle that nix-darwin
+  # generates from `security.pki.certificateFiles` (above), so the corporate
+  # TLS-inspection root is trusted by tools that ignore the macOS keychain.
+  # `environment.variables` lands in nix-darwin's set-environment, which is
+  # sourced by both bash (/etc/bashrc) and fish (/etc/fish/nixos-env-preinit.fish),
+  # so no per-shell config is needed.
+  #   - NODE_EXTRA_CA_CERTS: node (nodejs_22, profiles/defaults.nix)
+  #   - AWS_CA_BUNDLE: aws cli (installed at /usr/local/bin/aws, outside Nix)
+  #   - REQUESTS_CA_BUNDLE: python `requests` (uv tools such as headroom-ai,
+  #     pyenv-managed interpreters)
+  environment.variables = {
+    NODE_EXTRA_CA_CERTS = caBundle;
+    AWS_CA_BUNDLE = caBundle;
+    REQUESTS_CA_BUNDLE = caBundle;
+  };
 
   warnings = lib.optional (!hasSecrets) ''
     profile=work but no secrets file found at ${secretsFile} — corporate certs/proxy config will be missing.
