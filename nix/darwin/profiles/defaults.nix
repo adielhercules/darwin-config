@@ -45,6 +45,8 @@
       "just"
       "yazi"
       "rtk"
+      "agent-desktop" # https://github.com/vercel-labs/agent-desktop — accessibility-tree computer-use CLI for agents
+      "agent-browser" # https://github.com/vercel-labs/agent-browser — browser automation CLI for agents (run `agent-browser install` once for Chrome for Testing)
       "git-lfs"
       "terminal-notifier" # macOS notifications for OpenCode plugin & fish done
       "meta/fb/idb-companion" # iOS simulator MCP backend (pkgs/mcp-ios-simulator); fully-qualified to pin the canonical meta/fb tap (formerly facebook/fb)
