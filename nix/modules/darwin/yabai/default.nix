@@ -71,7 +71,7 @@ in
       # openspec/changes/yabai-float-default-layout/design.md Decision 1).
       # Any given space's layout can still be manually switched to `stack` or
       # `bsp` later via `yabai -m space --layout <mode>` (already exposed
-      # through the Tuna `y l` submenu) — this only changes the default.
+      # through the Tinycast leader-key `y l` submenu) — this only changes the default.
       layout = "float";
       window_gap = 4;
       top_padding = 8;

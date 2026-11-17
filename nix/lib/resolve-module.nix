@@ -2,7 +2,7 @@
 #
 # Given a `base` path (without extension) and a `profile` name, resolves to
 # the profile-specific variant if it exists, falling back to the shared base
-# path otherwise. Used to keep profile-dependent imports (aerospace, tuna,
+# path otherwise. Used to keep profile-dependent imports (aerospace,
 # fish bindings, etc.) out of `home.nix`'s import list logic.
 #
 # Resolution order:

@@ -6,13 +6,13 @@
 # with any existing workspace letters (B, C, D, M, T, 1) or active
 # keybindings (native workspace-switch keybindings in main.toml are
 # currently all commented out/unused; workspace switching is driven from
-# Tuna instead — see nix/modules/home/tuna/).
+# the Tinycast leader-key extension instead — see nix/modules/home/tinycast/).
 #
 # NOTE: `on-window-detected` is merged via array-concatenation with
 # main.toml's array (not `lib.recursiveUpdate`, which would replace the
 # whole array) — see aerospace/default.nix and design.md Decision 6.
 # Teams/Outlook/Edge are installed manually on the work machine (not
-# managed via Homebrew), per the corresponding tuna work-profile "Open"
+# managed via Homebrew), per the corresponding Tinycast leader-key work-profile "Open"
 # group entries.
 [[on-window-detected]]
 if.app-id = 'com.microsoft.teams2'

@@ -23,11 +23,6 @@ let
     base = ../modules/home/aerospace;
     ext = "";
   };
-  tunaModule = resolveModule {
-    inherit profile;
-    base = ../modules/home/tuna;
-    ext = "";
-  };
 
   fishBindingsPath = resolveModule {
     inherit profile;
@@ -50,7 +45,7 @@ in
     ../modules/home/ghostty.nix
     ../modules/home/oh-my-posh.nix
     ../modules/home/zellij.nix
-    tunaModule
+    ../modules/home/tinycast
     ../modules/home/helix.nix
     ../modules/home/helix.scripts-manager.nix
     aerospaceModule

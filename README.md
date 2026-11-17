@@ -145,7 +145,7 @@ chmod +a "group:nixbld allow execute,readextattr,readattr,readsecurity" "$HOME"
 │   │   ├── home.nix          # home-manager entry point
 │   │   └── profiles/         # personal.nix / work.nix / defaults.nix
 │   ├── modules/home/         # Per-tool home-manager modules (git, fish,
-│   │                           helix, neovim, ghostty, zellij, tuna, ...)
+│   │                           helix, neovim, ghostty, zellij, tinycast, ...)
 │   ├── options/               # Custom Nix option declarations
 │   └── lib/                   # Shared helper functions (module resolution,
 │                                git email, etc.)

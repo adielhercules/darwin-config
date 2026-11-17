@@ -9,7 +9,7 @@
 # this file directly and appends its contents to the shared extraConfig.
 #
 # Teams/Outlook/Edge are installed manually on the work machine (not
-# managed via Homebrew), per the corresponding tuna work-profile "Open"
+# managed via Homebrew), per the corresponding Tinycast leader-key work-profile "Open"
 # group entries — see aerospace/work.toml for the equivalent aerospace-side
 # comment.
 ''

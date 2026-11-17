@@ -125,6 +125,7 @@
       "wallspace"
       "fluidvoice"
       "vorssaint"
+      "tinycast"
     ];
     masApps = { };
   };
