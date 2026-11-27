@@ -54,6 +54,8 @@ in
     ../modules/home/opencode
     ../modules/home/herdr.nix
     ../modules/home/omp.nix
+    ../modules/home/rex.nix
+    ../modules/home/leaf.nix
     ../modules/home/headroom.nix
     gitProfileModule
   ]

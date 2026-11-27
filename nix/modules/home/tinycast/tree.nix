@@ -71,6 +71,8 @@ let
   open = g "o" " Open" (
     [
       (app "g" "ghostty" "/Applications/Ghostty.app")
+      (app "r" "rex" "/Applications/Rex.app")
+      (app "T" "tern" "/Applications/Tern.app")
       (app "m" "music" "Music")
       (app "f" "figma" "/Applications/Figma.app")
       (app "s" "safari" "Safari")
@@ -500,6 +502,5 @@ in
       ]) spacemanWorkspaces
     )
   ))
-  (app "t" "Tern" "/Applications/Tern.app")
-  (app "r" "Rex" "/Applications/Rex Beta.app")
+  (app "r" "Rex" "/Applications/Rex.app")
 ]

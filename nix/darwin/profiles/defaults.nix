@@ -53,6 +53,9 @@
     ]
     ++ lib.optional lcars.herdr.enable "herdr" # https://herdr.dev — terminal session/agent-state manager
     ++ lib.optional lcars.omp.enable "can1357/tap/omp" # https://omp.sh — Oh My Pi coding agent
+    # leaf rides on Rex (its agent hand-off needs a Rex session): installed
+    # only when lcars.rex.enable is set.
+    ++ lib.optional lcars.rex.enable "deepanshumishraa/tap/leaf" # https://leaf.dipxsy.app — terminal PDF/markdown/article reader + diff review
     # sketchybar is installed via Homebrew rather than nixpkgs
     # (nix/modules/home/sketchybar) — the nixpkgs-built binary (as of
     # sketchybar v2.23.0, ad-hoc/linker-signed with no entitlements, the
@@ -114,6 +117,12 @@
     # lcars.omp.enable). Trusted for the same reason as the taps above.
     ++ lib.optional lcars.omp.enable {
       name = "can1357/tap";
+      trusted = true;
+    }
+    # deepanshumishraa/tap — hosts "leaf" (see brews above, gated on
+    # lcars.rex.enable). Trusted for the same reason as the taps above.
+    ++ lib.optional lcars.rex.enable {
+      name = "deepanshumishraa/tap";
       trusted = true;
     };
     casks = [

@@ -27,5 +27,9 @@
     # omp (Oh My Pi) coding agent via Homebrew. See nix/options/omp.nix and
     # nix/modules/home/omp.nix.
     omp.enable = true;
+    # Rex init.lua with the `ask_user` action (agents ask questions in the Rex
+    # app). See nix/options/rex.nix and nix/modules/home/rex.nix. Also gates
+    # the leaf install (Homebrew, nix/darwin/profiles/defaults.nix).
+    rex.enable = true;
   };
 }
