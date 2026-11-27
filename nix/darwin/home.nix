@@ -49,6 +49,7 @@ in
     ../modules/home/helix.nix
     ../modules/home/helix.scripts-manager.nix
     aerospaceModule
+    ../modules/home/spaceman.nix
     ../modules/home/rtk.nix
     ../modules/home/opencode
     ../modules/home/herdr.nix

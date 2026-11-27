@@ -382,6 +382,92 @@ let
       ])
     ]
   );
+
+  # ---- Spaceman ------------------------------------------------------------
+  # https://anoma.ly/spaceman/ — externally installed (/Applications), driven
+  # through its bundled CLI over the agent's control socket.
+
+  sm = cmd: "/Applications/Spaceman.app/Contents/MacOS/spaceman ctl ${cmd}";
+
+  # Spaceman's numbered workspaces are 1-10 (Option+1..0); `send` (shifted
+  # digit) moves the window without following it, `key` moves and follows.
+  spacemanWorkspaces = [
+    {
+      key = "1";
+      send = "!";
+      id = "1";
+    }
+    {
+      key = "2";
+      send = "@";
+      id = "2";
+    }
+    {
+      key = "3";
+      send = "#";
+      id = "3";
+    }
+    {
+      key = "4";
+      send = "$";
+      id = "4";
+    }
+    {
+      key = "5";
+      send = "%";
+      id = "5";
+    }
+    {
+      key = "6";
+      send = "^";
+      id = "6";
+    }
+    {
+      key = "7";
+      send = "&";
+      id = "7";
+    }
+    {
+      key = "8";
+      send = "*";
+      id = "8";
+    }
+    {
+      key = "9";
+      send = "(";
+      id = "9";
+    }
+    {
+      key = "0";
+      send = ")";
+      id = "10";
+    }
+  ];
+
+  spaceman = g "m" "Spaceman" [
+    (g "e" "Focus window" (
+      eachDir (d: sm "focus ${d.aero}") ++ [ (sh "n" "Next tile" (sm "focus next")) ]
+    ))
+    (g "j" "Move tile" (eachDir (d: sm "move-direction ${d.aero}")))
+    (g "t" "Send window to" (
+      lib.concatMap (w: [
+        (sh w.send "Workspace ${w.id}" (sm "move ${w.id}"))
+        (sh w.key "Workspace ${w.id} (follow)" "${sm "move ${w.id}"} && ${sm "switch ${w.id}"}")
+      ]) spacemanWorkspaces
+    ))
+    (sh "l" "Toggle root split axis" (sm "layout"))
+    (sh "f" "Stacked layout (fullscreen, toggle)" (sm "fullscreen"))
+    (sh "b" "Balance" (sm "balance"))
+    (g "r" "Resize" [
+      (sh "g" "Grow" (sm "resize grow"))
+      (sh "s" "Shrink" (sm "resize shrink"))
+    ])
+    (sh "T" "Retile" (sm "retile"))
+    (sh "p" "Pause tiling" (sm "pause"))
+    (sh "P" "Resume tiling" (sm "resume"))
+    (sh "R" "Restart" (sm "restart"))
+    (win "z" "Center" "center")
+  ];
 in
 [
   commands
@@ -393,14 +479,27 @@ in
     "${aero "focus-back-and-forth"} || ${aero "workspace-back-and-forth"}"
 )
 ++ lib.optional (wm == "yabai") yabai
+++ lib.optional (wm == "spaceman") spaceman
 ++ [
   (win "z" "Center Window" "center")
   windowGroup
   (link "n" "Windows" "tinycast://command/switch-windows")
-  (g "s" "Spaces" [
-    (win "n" "Next" "next-space")
-    (win "t" "Previous" "previous-space")
-  ])
+  (g "s" "Spaces" (
+    [
+      (win "n" "Next" "next-space")
+      (win "t" "Previous" "previous-space")
+    ]
+    # Spaceman workspaces: backtick toggles to the previous one, digit
+    # switches, shifted digit sends the focused window there without
+    # following (the follow variant lives under m/t).
+    ++ lib.optionals (wm == "spaceman") (
+      [ (sh "`" "Previous workspace" (sm "back-and-forth")) ]
+      ++ lib.concatMap (w: [
+        (sh w.key "Workspace ${w.id}" (sm "switch ${w.id}"))
+        (sh w.send "Send to workspace ${w.id}" (sm "move ${w.id}"))
+      ]) spacemanWorkspaces
+    )
+  ))
   (app "t" "Tern" "/Applications/Tern.app")
   (app "r" "Rex" "/Applications/Rex Beta.app")
 ]

@@ -5,7 +5,9 @@
       enable = true;
       pkg = pkgs.fish; # Omit or override if needed
     };
-    wm.active = "yabai";
+    # "yabai" | "aerospace" | "spaceman" | "none". Spaceman is installed by
+    # hand (Nix manages no WM for it); yabai and AeroSpace are disabled.
+    wm.active = "spaceman";
     # Status-bar feature flags. `height` is the single source of truth shared
     # between sketchybar's drawn bar (nix/modules/home/sketchybar/
     # sketchybarrc.sh, via the BAR_HEIGHT env var) and yabai's top-of-screen
