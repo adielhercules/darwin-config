@@ -56,6 +56,7 @@ in
     ../modules/home/omp.nix
     ../modules/home/rex.nix
     ../modules/home/leaf.nix
+    ../modules/home/studio-jdk.nix
     ../modules/home/headroom.nix
     gitProfileModule
   ]

@@ -27,7 +27,7 @@ let
   nixPath = rootPath + "/nix";
   files = rootPath + "/../config";
   pkgs = import nixpkgs { inherit system; };
-  lcarsConfig = import ../features.nix { inherit pkgs; };
+  lcarsConfig = profile: import ../features.nix { inherit pkgs profile; };
 
   mkDarwinConfig =
     profile:
@@ -52,7 +52,7 @@ let
       profile
       ;
     libFiles = rootPath + "/lib";
-    inherit (lcarsConfig) lcars;
+    inherit (lcarsConfig profile) lcars;
   };
 
   # Keyed by `scutil --get LocalHostName` (the value darwin-rebuild's

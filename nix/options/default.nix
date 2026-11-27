@@ -7,6 +7,7 @@
     ./herdr.nix
     ./omp.nix
     ./rex.nix
+    ./studio-jdk.nix
     # Add more lcars option modules here!
   ];
 }
