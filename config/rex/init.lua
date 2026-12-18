@@ -41,3 +41,18 @@ rex.action{
     return { text = answer }
   end,
 }
+
+-- Ladybird: headless terminal browser pane (cmd+shift+b split, cmd+alt+b floating)
+dofile(os.getenv("HOME") .. "/.config/rex/plugins/ladybird/init.lua")
+
+-- Program Resume: omp reports `/opt/homebrew/bin/omp --restore <session.jsonl>`
+-- to its terminal; without a trust rule Rex logs `no_rule` and never resumes
+-- it after a server restart. The bare name alone does not match the reported
+-- full path. Sessions live under ~/.omp/agent/sessions.
+rex.set("resume.trust.omp", {
+  command = {
+    { "omp", "/opt/homebrew/bin/omp" },
+    "--restore",
+    rex.match.under(os.getenv("HOME") .. "/.omp/agent/sessions"),
+  },
+})
